@@ -8,7 +8,7 @@ import scalafx.scene.canvas.Canvas
 import scalafx.scene.paint.Color
 
 class Screen extends Canvas {
-  implicit val gc = graphicsContext2D
+  implicit val gc: scalafx.scene.canvas.GraphicsContext = graphicsContext2D
   gc.font = UIConfig.font
   gc.textBaseline = VPos.Top
   requestFocus()

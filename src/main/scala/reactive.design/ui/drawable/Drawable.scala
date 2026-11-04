@@ -68,7 +68,7 @@ object DrawableInstances {
       while (pos <= column) {
         val block = blocks(i)
 
-        pos += block.len
+        pos += block.len()
         runningWidth += block.widthTo(column)
         i += 1
       }

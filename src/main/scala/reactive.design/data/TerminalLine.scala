@@ -115,7 +115,7 @@ final class TerminalLine {
     val blockI = findBlock(column)
     val block  = blocks(blockI)
 
-    if (block.len == 1) {
+    if (block.len() == 1) {
       blocks.remove(blockI)
       if (blocksSize() == 0) {
         blocks.append(Block.empty)
@@ -162,7 +162,7 @@ final class TerminalLine {
     val block    = blocks(blockI)
     val adjusted = block.copy(to = column)
 
-    if (adjusted.len == 0) {
+    if (adjusted.len() == 0) {
       if (blocksSize() == 1) {
         blocks(0) = Block.empty
       } else {
@@ -183,9 +183,9 @@ final class TerminalLine {
 
     // merge left
     var leftI = blockI - 1
-    while (leftI >= 0 && (blocks(leftI).style == block.style || blocks(leftI).len == 0)) {
+    while (leftI >= 0 && (blocks(leftI).style == block.style || blocks(leftI).len() == 0)) {
       val left = blocks(leftI)
-      if (left.len != 0)
+      if (left.len() != 0)
         block = block.merge(left)
 
       blocks.remove(leftI)
@@ -197,9 +197,9 @@ final class TerminalLine {
 
     // merge right
     val rightI = blockI + 1
-    while (rightI < blocks.length && (blocks(rightI).style == block.style || blocks(rightI).len == 0)) {
+    while (rightI < blocks.length && (blocks(rightI).style == block.style || blocks(rightI).len() == 0)) {
       val right = blocks(rightI)
-      if (right.len != 0)
+      if (right.len() != 0)
         block = block.merge(right)
 
       blocks.remove(rightI)

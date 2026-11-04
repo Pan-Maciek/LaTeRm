@@ -1,4 +1,4 @@
-import com.pty4j.{PtyProcess, WinSize}
+import com.pty4j.{PtyProcess, PtyProcessBuilder, WinSize}
 import javafx.application.Platform
 import javafx.scene.input.KeyCode.{DOWN, LEFT, RIGHT, UP}
 import monix.eval.Task
@@ -56,7 +56,7 @@ object Pty {
     val env =
       Map("TERM" -> "xterm-color") ++ SystemConstants.environment
 
-    val ptyP = PtyProcess.exec(cmd, env.asJava)
+    val ptyP = new PtyProcessBuilder(cmd).setEnvironment(env.asJava).start()
     ptyP.setWinSize(new WinSize(defaultWidth, defaultHeight))
 
     ptyP

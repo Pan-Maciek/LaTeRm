@@ -7,6 +7,7 @@ libraryDependencies += "org.scilab.forge"         % "jlatexmath"                
 libraryDependencies += "org.scalafx"              %% "scalafx"                  % "12.0.2-R18"
 libraryDependencies += "org.apache.logging.log4j" % "log4j-api"                 % "2.13.1"
 libraryDependencies += "org.apache.logging.log4j" % "log4j-core"                % "2.13.1"
+libraryDependencies += "org.slf4j"              % "slf4j-simple"              % "2.0.13" % Runtime
 libraryDependencies += "org.scalactic"            %% "scalactic"                % "3.1.1"
 libraryDependencies += "com.lihaoyi"              %% "fastparse"                % "2.3.0"
 libraryDependencies += "org.scalatest"            %% "scalatest"                % "3.1.1" % "test"
